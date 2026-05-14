@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QSIC QA Portal</title>
+<style>
+@import url('https://rsms.me/inter/inter.css');
+
+:root {
+  --indigo: #5C52E4;
+  --indigo-dark: #4A42B6;
+  --indigo-05: #EEEDF4;
+  --indigo-10: #E5E4F3;
+  --indigo-20: #DEDCFA;
+  --teal: #27CCBC;
+  --teal-20: #D4F5F2;
+  --coral: #F74E4A;
+  --coral-20: #FDDCDB;
+  --text-primary: #1B1A25;
+  --text-secondary: #383746;
+  --text-tertiary: #65647E;
+  --text-quarternary: #9798BB;
+  --bg: #FFFFFF;
+  --surface: #F6F6F9;
+  --border: #DEDCFA;
+  --success-green: #10AC84;
+  --warning-yellow: #F79D01;
+  --shadow-sm: 0 1px 3px rgba(27,26,37,0.06), 0 1px 2px rgba(27,26,37,0.04);
+  --shadow-md: 0 4px 12px rgba(27,26,37,0.08), 0 2px 4px rgba(27,26,37,0.04);
+  --shadow-lg: 0 12px 32px rgba(27,26,37,0.10), 0 4px 8px rgba(27,26,37,0.06);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --font: 'Inter', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--indigo);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 16px; height: 16px; }
+.logo-text { font-size: 15px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; }
+.logo-divider { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+.header-sub { font-size: 13px; color: var(--text-tertiary); }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.tech-badge {
+  background: var(--indigo-05);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.tech-badge:hover { background: var(--indigo-10); }
+.tech-badge span { color: var(--indigo); font-weight: 500; }
+
+/* ── LAYOUT ── */
+.page { max-width: 760px; margin: 0 auto; padding: 32px 24px 80px; }
+
+/* ── DEVICE SELECTOR ── */
+.device-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.device-btn {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 8px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+}
+.device-btn:hover { border-color: var(--indigo); background: var(--indigo-05); }
+.device-btn.active { border-color: var(--indigo); background: var(--indigo-05); box-shadow: 0 0 0 3px rgba(92,82,228,0.12); }
+.device-btn .icon { font-size: 22px; line-height: 1; }
+.device-btn .label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); line-height: 1.3; }
+.device-btn.active .label { color: var(--indigo); }
+
+/* ── CARD ── */
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.card-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.step-badge {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--indigo-05);
+  border: 1.5px solid var(--indigo-20);
+  font-size: 11px; font-weight: 600; color: var(--indigo);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-badge.done { background: var(--teal); border-color: var(--teal); color: white; }
+.card-header h3 { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.card-body { padding: 0; }
+
+/* ── FORM FIELDS ── */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--indigo-05);
+}
+.field-row.two-col { grid-template-columns: 1fr 1fr; }
+.field-row.single { grid-template-columns: 1fr; }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 11px; font-weight: 500; color: var(--text-tertiary); }
+.field input, .field select, .field textarea {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font);
+  font-size: 13px;
+  color: var(--text-primary);
+  background: var(--bg);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(92,82,228,0.1);
+}
+.field input::placeholder { color: var(--text-quarternary); }
+.field textarea { height: 64px; padding: 8px 10px; resize: vertical; }
+.field .hint { font-size: 11px; color: var(--text-quarternary); }
+.field .gen-id {
+  display: flex; gap: 6px;
+}
+.field .gen-id input { flex: 1; }
+.field .gen-id button {
+  height: 36px; padding: 0 10px;
+  background: var(--indigo-05); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); font-size: 11px; font-weight: 500;
+  color: var(--indigo); cursor: pointer; white-space: nowrap;
+  transition: background 0.15s;
+}
+.field .gen-id button:hover { background: var(--indigo-10); }
+
+/* ── CHECKLIST TABLE ── */
+.check-table { width: 100%; border-collapse: collapse; }
+.check-table thead tr { background: var(--indigo-05); }
+.check-table thead th {
+  padding: 8px 12px;
+  font-size: 11px; font-weight: 500;
+  color: var(--text-tertiary);
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.check-table thead th.center { text-align: center; width: 60px; }
+.check-table tbody tr { border-bottom: 1px solid var(--indigo-05); }
+.check-table tbody tr:last-child { border-bottom: none; }
+.check-table tbody tr:nth-child(even) { background: var(--surface); }
+.check-table tbody td { padding: 9px 12px; font-size: 13px; }
+.check-table tbody td.center { text-align: center; }
+.check-table .check-label { font-weight: 500; color: var(--text-primary); }
+.check-table .check-hint { font-size: 11px; color: var(--text-tertiary); margin-top: 1px; }
+.check-table .check-notes input {
+  width: 100%; height: 28px; padding: 0 8px;
+  border: 1px solid var(--indigo-10); border-radius: var(--radius-sm);
+  font-size: 12px; color: var(--text-secondary); outline: none;
+  transition: border-color 0.15s;
+}
+.check-table .check-notes input:focus { border-color: var(--indigo); }
+
+/* ── RADIO CHECK BUTTONS ── */
+.radio-check { display: flex; justify-content: center; }
+.radio-check input[type="radio"] { display: none; }
+.radio-check label {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 1.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 11px; font-weight: 600;
+  color: var(--text-quarternary);
+  transition: all 0.12s;
+}
+.radio-check.pass label:hover { border-color: var(--success-green); color: var(--success-green); background: rgba(16,172,132,0.06); }
+.radio-check.fail label:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-20); }
+.radio-check.na label:hover { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-05); }
+
+.radio-check.pass input:checked + label { border-color: var(--success-green); color: var(--success-green); background: rgba(16,172,132,0.1); }
+.radio-check.fail input:checked + label { border-color: var(--coral); color: var(--coral); background: var(--coral-20); }
+.radio-check.na input:checked + label { border-color: var(--indigo); color: var(--indigo); background: var(--indigo-05); }
+
+/* ── CALLOUT BOX ── */
+.callout {
+  margin: 0;
+  padding: 12px 16px;
+  display: flex; gap: 10px; align-items: flex-start;
+  border-top: 1px solid var(--indigo-05);
+}
+.callout.warn { background: #FEF3E2; border-color: #F79D01; }
+.callout.info { background: var(--indigo-05); }
+.callout.danger { background: var(--coral-20); }
+.callout .callout-badge {
+  font-size: 10px; font-weight: 700;
+  padding: 2px 7px; border-radius: 4px; white-space: nowrap; margin-top: 1px;
+  flex-shrink: 0;
+}
+.callout.warn .callout-badge { background: var(--warning-yellow); color: white; }
+.callout.info .callout-badge { background: var(--indigo); color: white; }
+.callout.danger .callout-badge { background: var(--coral); color: white; }
+.callout p { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ── OUTCOME SELECTOR ── */
+.outcome-row {
+  display: flex; gap: 8px; padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap; align-items: center;
+}
+.outcome-row label { font-size: 12px; font-weight: 500; color: var(--text-tertiary); margin-right: 4px; }
+.outcome-opt { display: none; }
+.outcome-opt + label {
+  padding: 6px 14px; border-radius: 20px;
+  border: 1.5px solid var(--border);
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; color: var(--text-tertiary);
+  transition: all 0.15s;
+}
+.outcome-opt + label:hover { border-color: var(--indigo); color: var(--indigo); }
+.outcome-stock + label:hover, .outcome-stock:checked + label { border-color: var(--success-green); color: var(--success-green); background: rgba(16,172,132,0.07); }
+.outcome-rma + label:hover, .outcome-rma:checked + label { border-color: var(--warning-yellow); color: #B87300; background: #FEF3E2; }
+.outcome-ewaste + label:hover, .outcome-ewaste:checked + label { border-color: var(--coral); color: var(--coral); background: var(--coral-20); }
+
+/* ── SUBMIT BUTTON ── */
+.submit-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+  box-shadow: 0 -4px 16px rgba(27,26,37,0.06);
+  z-index: 100;
+}
+.submit-bar .status-msg { font-size: 12px; color: var(--text-tertiary); flex: 1; }
+.btn {
+  height: 38px; padding: 0 20px;
+  border-radius: var(--radius-sm); border: none;
+  font-family: var(--font); font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--indigo); color: white;
+}
+.btn-primary:hover { background: var(--indigo-dark); }
+.btn-primary:disabled { background: var(--indigo-20); cursor: not-allowed; color: var(--text-quarternary); }
+.btn-ghost {
+  background: transparent; color: var(--text-tertiary);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--indigo-05); color: var(--text-secondary); }
+
+/* ── SUCCESS STATE ── */
+.success-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.success-icon {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(16,172,132,0.1);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 24px;
+}
+.success-card h2 { font-size: 18px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+.success-card p { font-size: 13px; color: var(--text-tertiary); margin-bottom: 24px; }
+.success-meta { display: flex; gap: 24px; justify-content: center; margin-bottom: 28px; }
+.success-meta .meta-item { text-align: center; }
+.success-meta .meta-label { font-size: 11px; color: var(--text-quarternary); }
+.success-meta .meta-val { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-top: 2px; }
+
+/* ── TECH MODAL ── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(27,26,37,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 200;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--bg);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 340px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(8px);
+  transition: transform 0.2s;
+}
+.overlay.open .modal { transform: translateY(0); }
+.modal h3 { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.modal p { font-size: 12px; color: var(--text-tertiary); margin-bottom: 16px; }
+.modal input {
+  width: 100%; height: 38px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font-family: var(--font); font-size: 14px; color: var(--text-primary); outline: none;
+  margin-bottom: 12px;
+}
+.modal input:focus { border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(92,82,228,0.1); }
+
+/* ── PAGE TITLE ── */
+.page-title { margin-bottom: 20px; }
+.page-title h1 { font-size: 20px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.02em; }
+.page-title p { font-size: 13px; color: var(--text-tertiary); margin-top: 2px; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 11px; font-weight: 500; color: var(--text-quarternary);
+  margin-bottom: 8px; margin-top: 4px;
+}
+
+.hidden { display: none !important; }
+
+/* ── LOADING SPINNER ── */
+.spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block; vertical-align: middle; margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo-mark">
+    <svg viewBox="0 0 16 16" fill="none">
+      <rect x="2" y="2" width="5" height="5" rx="1.5" fill="white"/>
+      <rect x="9" y="2" width="5" height="5" rx="1.5" fill="white" opacity="0.6"/>
+      <rect x="2" y="9" width="5" height="5" rx="1.5" fill="white" opacity="0.6"/>
+      <rect x="9" y="9" width="5" height="5" rx="1.5" fill="white" opacity="0.3"/>
+    </svg>
+  </div>
+  <span class="logo-text">QSIC</span>
+  <div class="logo-divider"></div>
+  <span class="header-sub">QA Portal</span>
+  <div class="header-right">
+    <div class="tech-badge" onclick="openTechModal()">
+      Technician: <span id="techDisplay">—</span>
+    </div>
+  </div>
+</header>
+
+<!-- Tech modal -->
+<div class="overlay" id="techOverlay">
+  <div class="modal">
+    <h3>Set technician name</h3>
+    <p>This will appear on all submissions in this session.</p>
+    <input type="text" id="techInput" placeholder="e.g. Justin Humble" autocomplete="name">
+    <button class="btn btn-primary" style="width:100%" onclick="saveTech()">Save</button>
+  </div>
+</div>
+
+<!-- Main form -->
+<div class="page" id="formPage">
+  <div class="page-title">
+    <h1>New QA Session</h1>
+    <p>Select device type, complete each step, then submit to log results.</p>
+  </div>
+
+  <!-- Device selector -->
+  <p class="section-label">Device type</p>
+  <div class="device-grid">
+    <button class="device-btn" onclick="selectDevice('bs170')" id="btn-bs170">
+      <span class="icon">🔊</span>
+      <span class="label">BS170 Amp</span>
+    </button>
+    <button class="device-btn" onclick="selectDevice('bsp200')" id="btn-bsp200">
+      <span class="icon">📻</span>
+      <span class="label">BSP200 Speaker</span>
+    </button>
+    <button class="device-btn" onclick="selectDevice('jbl')" id="btn-jbl">
+      <span class="icon">🔉</span>
+      <span class="label">JBL Speaker</span>
+    </button>
+    <button class="device-btn" onclick="selectDevice('netgear')" id="btn-netgear">
+      <span class="icon">🔌</span>
+      <span class="label">Netgear Switch</span>
+    </button>
+    <button class="device-btn" onclick="selectDevice('qbit')" id="btn-qbit">
+      <span class="icon">⬛</span>
+      <span class="label">QSIC Qbit</span>
+    </button>
+  </div>
+
+  <!-- Session info -->
+  <div class="card" id="sessionCard">
+    <div class="card-header">
+      <div class="step-badge" id="badge-session">i</div>
+      <h3>Session info</h3>
+    </div>
+    <div class="card-body">
+      <div class="field-row" id="serialRow">
+        <div class="field">
+          <label>Serial number</label>
+          <input type="text" id="serialNum" placeholder="e.g. ABC123456">
+        </div>
+        <div class="field">
+          <label>Location / warehouse</label>
+          <input type="text" id="location" placeholder="e.g. TX-Dallas">
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="sessionDate">
+        </div>
+      </div>
+      <!-- For JBL / serialless -->
+      <div class="field-row hidden" id="trackingRow">
+        <div class="field">
+          <label>Tracking ID <span style="color:var(--text-quarternary)">(auto-generated or custom)</span></label>
+          <div class="gen-id">
+            <input type="text" id="trackingId" placeholder="e.g. JBL-TX-001">
+            <button onclick="genTrackingId()">Generate ID</button>
+          </div>
+          <span class="hint">No serial number on this hardware — use this ID to track it.</span>
+        </div>
+        <div class="field">
+          <label>Location / warehouse</label>
+          <input type="text" id="location2" placeholder="e.g. TX-Dallas">
+        </div>
+        <div class="field">
+          <label>Date</label>
+          <input type="date" id="sessionDate2">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dynamic checklist steps injected here -->
+  <div id="checklistArea"></div>
+
+</div>
+
+<!-- Success state -->
+<div class="page hidden" id="successPage">
+  <div class="success-card">
+    <div class="success-icon">✓</div>
+    <h2>Session submitted</h2>
+    <p>QA results have been logged to the Google Sheet.</p>
+    <div class="success-meta">
+      <div class="meta-item">
+        <div class="meta-label">Device</div>
+        <div class="meta-val" id="successDevice">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Serial / ID</div>
+        <div class="meta-val" id="successSerial">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Outcome</div>
+        <div class="meta-val" id="successOutcome">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Technician</div>
+        <div class="meta-val" id="successTech">—</div>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="resetForm()">Start new session</button>
+  </div>
+</div>
+
+<!-- Submit bar -->
+<div class="submit-bar" id="submitBar">
+  <span class="status-msg" id="statusMsg">Select a device type to begin.</span>
+  <button class="btn btn-ghost" onclick="resetForm()">Clear</button>
+  <button class="btn btn-primary" id="submitBtn" onclick="submitForm()" disabled>Submit results</button>
+</div>
+
+<script>
+const SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+
+let currentDevice = null;
+let techName = localStorage.getItem('qsic_tech') || '';
+let idCounters = JSON.parse(localStorage.getItem('qsic_id_counters') || '{}');
+
+const DEVICES = {
+  bs170:   { label: 'BS170 Amp',      hasSerial: true  },
+  bsp200:  { label: 'BSP200 Speaker', hasSerial: true  },
+  jbl:     { label: 'JBL Speaker',    hasSerial: false },
+  netgear: { label: 'Netgear Switch', hasSerial: true  },
+  qbit:    { label: 'QSIC Qbit',      hasSerial: true  },
+};
+
+const CHECKLISTS = {
+  bs170: [
+    {
+      id: 's1', step: 1, title: 'Power-on test', color: '#F74E4A',
+      callout: { type: 'warn', badge: 'RMA', text: 'If unit does not power on after verifying cable and source, stop here and initiate RMA. Do not proceed to functional checks.' },
+      rows: [
+        { id: 'power_on',        label: 'Powers on',           hint: 'Connect power. Unit lights up and begins boot.' },
+        { id: 'no_error',        label: 'No error state',      hint: 'Status LEDs settle without flashing error codes.' },
+        { id: 'boot_completes',  label: 'Boot completes',      hint: 'Reaches ready/idle state within 90 seconds.' },
+      ]
+    },
+    {
+      id: 's2', step: 2, title: 'Physical inspection', color: '#5C52E4',
+      rows: [
+        { id: 'enclosure',       label: 'Enclosure intact',         hint: 'No cracks, dents, or broken tabs.' },
+        { id: 'ports',           label: 'Ports undamaged',          hint: 'Connectors free of damage or debris.' },
+        { id: 'no_damage',       label: 'No liquid or heat damage', hint: 'No staining, corrosion, or burn marks.' },
+        { id: 'adapter',         label: 'Power adapter present',    hint: 'Adapter and cable included and intact.' },
+      ]
+    },
+    {
+      id: 's3', step: 3, title: 'Audio playback test', color: '#27CCBC',
+      rows: [
+        { id: 'network',         label: 'Connects to network',      hint: 'Unit appears in BluOS or QSIC system after boot.' },
+        { id: 'plays_music',     label: 'Plays music',              hint: 'Assign test stream. Confirm audio output audible.' },
+        { id: 'no_dropout',      label: 'No dropout or distortion', hint: 'Monitor playback 2+ minutes. No interruptions.' },
+        { id: 'both_channels',   label: 'Both channels active',     hint: 'Left and right channels produce audio.' },
+        { id: 'volume',          label: 'Volume control responds',  hint: 'Adjust volume. Output changes as expected.' },
+      ]
+    },
+  ],
+  bsp200: [
+    {
+      id: 's1', step: 1, title: 'Power-on test', color: '#F74E4A',
+      callout: { type: 'warn', badge: 'RMA', text: 'If unit does not power on after verifying cable and source, stop here and initiate RMA.' },
+      rows: [
+        { id: 'power_on',       label: 'Powers on',          hint: 'Connect power. Unit lights up and begins boot.' },
+        { id: 'no_error',       label: 'No error state',     hint: 'Status LEDs settle without flashing error codes.' },
+        { id: 'boot_completes', label: 'Boot completes',     hint: 'Reaches ready/idle state within 90 seconds.' },
+      ]
+    },
+    {
+      id: 's2', step: 2, title: 'Physical inspection', color: '#5C52E4',
+      rows: [
+        { id: 'enclosure',      label: 'Enclosure intact',         hint: 'No cracks, dents, or broken grille.' },
+        { id: 'ports',          label: 'Ports undamaged',          hint: 'Power and I/O connectors free of damage.' },
+        { id: 'no_damage',      label: 'No liquid or heat damage', hint: 'No staining, corrosion, or burn marks.' },
+        { id: 'adapter',        label: 'Power adapter present',    hint: 'Adapter and cable included and intact.' },
+      ]
+    },
+    {
+      id: 's3', step: 3, title: 'Audio playback test', color: '#27CCBC',
+      rows: [
+        { id: 'network',        label: 'Connects to network',      hint: 'Unit appears in BluOS or QSIC system after boot.' },
+        { id: 'plays_music',    label: 'Plays music',              hint: 'Assign test stream. Confirm audio output audible.' },
+        { id: 'no_dropout',     label: 'No dropout or distortion', hint: 'Monitor playback 2+ minutes. No interruptions.' },
+        { id: 'volume',         label: 'Volume control responds',  hint: 'Adjust volume. Output changes as expected.' },
+      ]
+    },
+  ],
+  jbl: [
+    {
+      id: 's1', step: 1, title: 'Physical inspection', color: '#5C52E4',
+      rows: [
+        { id: 'enclosure',      label: 'Enclosure intact',           hint: 'No cracks, dents, or damage to cabinet.' },
+        { id: 'grille',         label: 'Grille intact',              hint: 'No tears, dents, or missing grille hardware.' },
+        { id: 'driver',         label: 'Driver visible and intact',  hint: 'No punctures or tears to the cone.' },
+        { id: 'connectors',     label: 'Connectors undamaged',       hint: 'Speaker terminals free of corrosion or damage.' },
+        { id: 'no_damage',      label: 'No liquid or heat damage',   hint: 'No staining, corrosion, or burn marks.' },
+        { id: 'hardware',       label: 'Mounting hardware present',  hint: 'Brackets, clips, or enclosure hardware accounted for.' },
+      ]
+    },
+    {
+      id: 's2', step: 2, title: 'Audio test via amp', color: '#27CCBC',
+      callout: { type: 'info', badge: 'NOTE', text: 'JBL speakers are passive/analog. Connect to a known-good amp before testing. Do not connect directly to a digital source.' },
+      rows: [
+        { id: 'connected_amp',  label: 'Connected to test amp',      hint: 'Wire speaker to a known-good amp output.' },
+        { id: 'produces_audio', label: 'Produces audio output',      hint: 'Play test signal. Confirm audible output.' },
+        { id: 'no_distortion',  label: 'No distortion or rattling',  hint: 'Listen 1+ minute. No buzzing, rattling, or dropout.' },
+        { id: 'both_drivers',   label: 'Both drivers active',        hint: 'If 2-way or coaxial, confirm both drivers produce sound.' },
+      ]
+    },
+  ],
+  netgear: [
+    {
+      id: 's1', step: 1, title: 'Power-on test', color: '#F74E4A',
+      callout: { type: 'warn', badge: 'RMA', text: 'If switch does not power on after checking adapter and cable, stop here and initiate RMA.' },
+      rows: [
+        { id: 'power_on',       label: 'Powers on',          hint: 'Connect power adapter. Status LEDs illuminate.' },
+        { id: 'boot_completes', label: 'Boot completes',     hint: 'All LEDs settle to normal state within 60 seconds.' },
+        { id: 'no_error',       label: 'No error state',     hint: 'No sustained error LED pattern after boot.' },
+      ]
+    },
+    {
+      id: 's2', step: 2, title: 'Physical inspection', color: '#5C52E4',
+      rows: [
+        { id: 'enclosure',      label: 'Enclosure intact',           hint: 'No cracks, bent chassis, or broken tabs.' },
+        { id: 'ports',          label: 'All Ethernet ports present', hint: 'Check each port for bent pins or damage.' },
+        { id: 'adapter',        label: 'Power adapter included',     hint: 'Adapter and cable present and intact.' },
+      ]
+    },
+    {
+      id: 's3', step: 3, title: 'Netgear Discovery Tool & network tests', color: '#27CCBC',
+      callout: { type: 'info', badge: 'NOTE', text: 'Open the Netgear Discovery Tool and connect the switch before proceeding with the checks below.' },
+      rows: [
+        { id: 'discovery',      label: 'Visible in Discovery Tool',   hint: 'Device detected and identified correctly.' },
+        { id: 'dhcp',           label: 'IP assigned via DHCP',        hint: 'Connect laptop. Confirm DHCP address assigned.' },
+        { id: 'admin_ui',       label: 'Admin UI accessible',         hint: 'Log in to admin panel. Config is readable.' },
+        { id: 'poe',            label: 'PoE ports deliver power',     hint: 'Connect known-good PoE device. Confirm it powers up.' },
+        { id: 'throughput',     label: 'Ports pass throughput',       hint: 'Basic ping from connected device. No packet loss.' },
+        { id: 'factory_reset',  label: 'Factory reset performed',     hint: 'Config reset to defaults before returning to stock.' },
+      ]
+    },
+  ],
+  qbit: [
+    {
+      id: 's1', step: 1, title: 'Power-on test', color: '#F74E4A',
+      callout: { type: 'info', badge: 'SD CARD', text: 'If Qbit does not boot, swap with a known-good SD card and image before escalating. See Step 3.' },
+      rows: [
+        { id: 'power_on',       label: 'Powers on via PoE or PSU', hint: 'Connect power. Unit begins boot sequence.' },
+        { id: 'os_boots',       label: 'OS boots successfully',    hint: 'No kernel panic. Reaches running state.' },
+        { id: 'boot_time',      label: 'Boot time within target',  hint: 'Ready state within 120 seconds.' },
+      ]
+    },
+    {
+      id: 's2', step: 2, title: 'Physical inspection', color: '#5C52E4',
+      rows: [
+        { id: 'enclosure',      label: 'Enclosure intact',          hint: 'No cracks, stripped screws, or damage.' },
+        { id: 'ports',          label: 'All ports intact',          hint: 'Ethernet, USB, and power ports present.' },
+        { id: 'sd_slot',        label: 'SD card slot undamaged',    hint: 'Slot intact, no debris, card seats fully.' },
+        { id: 'no_damage',      label: 'No liquid or heat damage',  hint: 'No staining, corrosion, or burn marks.' },
+      ]
+    },
+    {
+      id: 's3', step: 3, title: 'SD card swap (if boot failed)', color: '#F74E4A',
+      conditional: { watchStep: 's1', watchRow: 'power_on', showIfFail: true },
+      callout: { type: 'warn', badge: 'E-WASTE', text: 'If Qbit still does not power on after SD card swap, send to e-waste. Qbits are QSIC-owned hardware — no vendor RMA.' },
+      rows: [
+        { id: 'remove_sd',      label: 'Remove existing SD card',    hint: 'Power down. Remove card from slot.' },
+        { id: 'insert_sd',      label: 'Insert new imaged SD card',  hint: 'Insert known-good card with current QSIC image.' },
+        { id: 'reattempt_boot', label: 'Re-attempt boot',            hint: 'Power on. Confirm unit boots to running state.' },
+        { id: 'boot_passes',    label: 'Boot passes after swap',     hint: 'If pass, continue to Step 4.' },
+      ]
+    },
+    {
+      id: 's4', step: 4, title: 'Network & provisioning', color: '#27CCBC',
+      rows: [
+        { id: 'network',        label: 'Network connection established', hint: 'Unit obtains IP and connects.' },
+        { id: 'hq_admin',       label: 'Visible in HQ Admin',           hint: 'Locate device in HQ Admin portal.' },
+        { id: 'playlist',       label: 'Playlist loads and streams',    hint: 'Assign test playlist. Confirm stream starts.' },
+        { id: 'no_dropout',     label: 'No dropout or distortion',      hint: 'Monitor audio 2+ minutes. No interruptions.' },
+        { id: 'config_cleared', label: 'Config cleared / re-provisioned', hint: 'Clear test config before returning to stock.' },
+      ]
+    },
+  ],
+};
+
+const OUTCOMES = {
+  bs170:   ['stock','rma'],
+  bsp200:  ['stock','rma'],
+  jbl:     ['stock','rma'],
+  netgear: ['stock','rma'],
+  qbit:    ['stock','ewaste'],
+};
+
+function updateTechDisplay() {
+  document.getElementById('techDisplay').textContent = techName || '—';
+}
+
+function openTechModal() {
+  document.getElementById('techInput').value = techName;
+  document.getElementById('techOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('techInput').focus(), 100);
+}
+
+function saveTech() {
+  techName = document.getElementById('techInput').value.trim();
+  localStorage.setItem('qsic_tech', techName);
+  document.getElementById('techOverlay').classList.remove('open');
+  updateTechDisplay();
+}
+
+document.getElementById('techOverlay').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('open');
+});
+document.getElementById('techInput').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') saveTech();
+});
+
+function genTrackingId() {
+  const dev = currentDevice ? currentDevice.toUpperCase() : 'HW';
+  const loc = (document.getElementById('location2').value || 'XX').replace(/[^A-Z0-9]/gi,'').toUpperCase().slice(0,6) || 'TX';
+  const key = dev + '-' + loc;
+  idCounters[key] = (idCounters[key] || 0) + 1;
+  localStorage.setItem('qsic_id_counters', JSON.stringify(idCounters));
+  document.getElementById('trackingId').value = `${dev}-${loc}-${String(idCounters[key]).padStart(3,'0')}`;
+}
+
+function selectDevice(dev) {
+  currentDevice = dev;
+  document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + dev).classList.add('active');
+
+  const cfg = DEVICES[dev];
+  document.getElementById('serialRow').classList.toggle('hidden', !cfg.hasSerial);
+  document.getElementById('trackingRow').classList.toggle('hidden', cfg.hasSerial);
+
+  renderChecklist(dev);
+  document.getElementById('statusMsg').textContent = 'Fill in all steps, then submit.';
+  document.getElementById('submitBtn').disabled = false;
+}
+
+function renderChecklist(dev) {
+  const area = document.getElementById('checklistArea');
+  area.innerHTML = '';
+  const steps = CHECKLISTS[dev];
+
+  steps.forEach((step, si) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.id = 'step-card-' + step.id;
+
+    if (step.conditional) {
+      card.classList.add('step-conditional');
+      card.dataset.watchStep = step.conditional.watchStep;
+      card.dataset.watchRow = step.conditional.watchRow;
+      card.style.display = 'none';
+    }
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="step-badge" id="badge-${step.id}">${step.step}</div>
+        <h3>${step.title}</h3>
+      </div>
+      <div class="card-body">
+        ${step.callout ? `
+          <div class="callout ${step.callout.type}">
+            <span class="callout-badge">${step.callout.badge}</span>
+            <p>${step.callout.text}</p>
+          </div>
+        ` : ''}
+        <table class="check-table">
+          <thead>
+            <tr>
+              <th style="width:28%">Check</th>
+              <th>Detail</th>
+              <th class="center">Pass</th>
+              <th class="center">Fail</th>
+              <th class="center">N/A</th>
+              <th style="width:18%">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${step.rows.map(row => `
+              <tr id="row-${step.id}-${row.id}">
+                <td>
+                  <div class="check-label">${row.label}</div>
+                  <div class="check-hint">${row.hint}</div>
+                </td>
+                <td></td>
+                <td class="center">
+                  <div class="radio-check pass">
+                    <input type="radio" name="${step.id}_${row.id}" id="${step.id}_${row.id}_pass" value="pass" onchange="onCheckChange('${step.id}','${row.id}','pass')">
+                    <label for="${step.id}_${row.id}_pass">P</label>
+                  </div>
+                </td>
+                <td class="center">
+                  <div class="radio-check fail">
+                    <input type="radio" name="${step.id}_${row.id}" id="${step.id}_${row.id}_fail" value="fail" onchange="onCheckChange('${step.id}','${row.id}','fail')">
+                    <label for="${step.id}_${row.id}_fail">F</label>
+                  </div>
+                </td>
+                <td class="center">
+                  <div class="radio-check na">
+                    <input type="radio" name="${step.id}_${row.id}" id="${step.id}_${row.id}_na" value="na" onchange="onCheckChange('${step.id}','${row.id}','na')">
+                    <label for="${step.id}_${row.id}_na">—</label>
+                  </div>
+                </td>
+                <td class="check-notes">
+                  <input type="text" placeholder="optional" id="note-${step.id}-${row.id}">
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    area.appendChild(card);
+  });
+
+  // Outcome + notes
+  const outCard = document.createElement('div');
+  outCard.className = 'card';
+  outCard.id = 'outcomeCard';
+  const outOpts = OUTCOMES[dev];
+  outCard.innerHTML = `
+    <div class="card-header">
+      <div class="step-badge">✓</div>
+      <h3>Final outcome</h3>
+    </div>
+    <div class="card-body">
+      <div class="outcome-row">
+        <label>Outcome</label>
+        ${outOpts.includes('stock') ? `
+          <input type="radio" class="outcome-opt outcome-stock" name="outcome" id="out-stock" value="STOCK">
+          <label for="out-stock">✓ Stock</label>
+        ` : ''}
+        ${outOpts.includes('rma') ? `
+          <input type="radio" class="outcome-opt outcome-rma" name="outcome" id="out-rma" value="RMA">
+          <label for="out-rma">↩ RMA</label>
+        ` : ''}
+        ${outOpts.includes('ewaste') ? `
+          <input type="radio" class="outcome-opt outcome-ewaste" name="outcome" id="out-ewaste" value="E-WASTE">
+          <label for="out-ewaste">🗑 E-Waste</label>
+        ` : ''}
+      </div>
+      <div class="field-row single">
+        <div class="field">
+          <label>Overall notes</label>
+          <textarea id="overallNotes" placeholder="Any additional context about this device…"></textarea>
+        </div>
+      </div>
+    </div>
+  `;
+  area.appendChild(outCard);
+}
+
+function onCheckChange(stepId, rowId, val) {
+  // Update step badge
+  const stepCfg = CHECKLISTS[currentDevice].find(s => s.id === stepId);
+  if (stepCfg) {
+    const allChecked = stepCfg.rows.every(r => {
+      const checked = document.querySelector(`input[name="${stepId}_${r.id}"]:checked`);
+      return checked !== null;
+    });
+    const badge = document.getElementById('badge-' + stepId);
+    if (badge && allChecked) {
+      badge.classList.add('done');
+      badge.textContent = '✓';
+    }
+  }
+
+  // Handle conditional SD card step for Qbit
+  if (currentDevice === 'qbit' && stepId === 's1' && rowId === 'power_on') {
+    const s3card = document.getElementById('step-card-s3');
+    if (s3card) {
+      s3card.style.display = val === 'fail' ? 'block' : 'none';
+    }
+  }
+}
+
+function getSerial() {
+  const cfg = DEVICES[currentDevice];
+  if (cfg.hasSerial) return document.getElementById('serialNum').value.trim();
+  return document.getElementById('trackingId').value.trim();
+}
+
+function getLocation() {
+  const cfg = DEVICES[currentDevice];
+  return cfg.hasSerial
+    ? document.getElementById('location').value.trim()
+    : document.getElementById('location2').value.trim();
+}
+
+function getDate() {
+  const cfg = DEVICES[currentDevice];
+  return cfg.hasSerial
+    ? document.getElementById('sessionDate').value
+    : document.getElementById('sessionDate2').value;
+}
+
+function collectData() {
+  const steps = CHECKLISTS[currentDevice];
+  const rows = [];
+
+  steps.forEach(step => {
+    const card = document.getElementById('step-card-' + step.id);
+    if (card && card.style.display === 'none') return;
+
+    step.rows.forEach(row => {
+      const checked = document.querySelector(`input[name="${step.id}_${row.id}"]:checked`);
+      const note = document.getElementById(`note-${step.id}-${row.id}`)?.value || '';
+      rows.push({
+        step: step.title,
+        check: row.label,
+        result: checked ? checked.value.toUpperCase() : '',
+        notes: note,
+      });
+    });
+  });
+
+  const outcomeEl = document.querySelector('input[name="outcome"]:checked');
+
+  return {
+    timestamp: new Date().toISOString(),
+    technician: techName,
+    device: DEVICES[currentDevice].label,
+    serial: getSerial(),
+    location: getLocation(),
+    date: getDate(),
+    outcome: outcomeEl ? outcomeEl.value : '',
+    overall_notes: document.getElementById('overallNotes')?.value || '',
+    checks: rows,
+  };
+}
+
+async function submitForm() {
+  if (!currentDevice) return;
+  if (!techName) {
+    openTechModal();
+    document.getElementById('statusMsg').textContent = 'Please set your technician name first.';
+    return;
+  }
+
+  const data = collectData();
+
+  const btn = document.getElementById('submitBtn');
+  btn.innerHTML = '<span class="spinner"></span>Submitting…';
+  btn.disabled = true;
+  document.getElementById('statusMsg').textContent = 'Sending to Google Sheets…';
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+
+    document.getElementById('successDevice').textContent = data.device;
+    document.getElementById('successSerial').textContent = data.serial || '—';
+    document.getElementById('successOutcome').textContent = data.outcome || '—';
+    document.getElementById('successTech').textContent = data.technician || '—';
+
+    document.getElementById('formPage').classList.add('hidden');
+    document.getElementById('successPage').classList.remove('hidden');
+    document.getElementById('submitBar').style.display = 'none';
+
+  } catch (err) {
+    document.getElementById('statusMsg').textContent = 'Submission failed. Check your Apps Script URL.';
+    btn.innerHTML = 'Submit results';
+    btn.disabled = false;
+  }
+}
+
+function resetForm() {
+  currentDevice = null;
+  document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('checklistArea').innerHTML = '';
+  document.getElementById('serialNum').value = '';
+  document.getElementById('location').value = '';
+  document.getElementById('location2').value = '';
+  document.getElementById('sessionDate').value = '';
+  document.getElementById('sessionDate2').value = '';
+  document.getElementById('trackingId').value = '';
+  document.getElementById('serialRow').classList.remove('hidden');
+  document.getElementById('trackingRow').classList.add('hidden');
+  document.getElementById('statusMsg').textContent = 'Select a device type to begin.';
+  document.getElementById('submitBtn').disabled = true;
+  document.getElementById('submitBtn').innerHTML = 'Submit results';
+  document.getElementById('formPage').classList.remove('hidden');
+  document.getElementById('successPage').classList.add('hidden');
+  document.getElementById('submitBar').style.display = '';
+}
+
+// Init
+updateTechDisplay();
+document.getElementById('sessionDate').value = new Date().toISOString().slice(0,10);
+document.getElementById('sessionDate2').value = new Date().toISOString().slice(0,10);
+
+if (!techName) {
+  setTimeout(openTechModal, 400);
+}
+</script>
+</body>
+</html>
